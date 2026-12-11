@@ -2,6 +2,7 @@
 {
   home.packages = [
     inputs.grok-bot.packages.${pkgs.system}.default
+    pkgs.ripgrep # bot prefers over normal grep/sed/awk
     #pkgs.papirus-icon-theme
   ];
 
