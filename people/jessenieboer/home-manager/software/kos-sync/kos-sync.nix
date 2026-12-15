@@ -10,12 +10,11 @@ let
       openssh
       util-linux # flock
     ];
-    # The upstream script is written for `set -u` only; keep its behaviour.
+    # The upstream script uses `set -Eu` (errtrace + nounset; no -e or pipefail); keep its behaviour.
     bashOptions = [
+      "errtrace"
       "nounset"
-      "pipefail"
     ];
-    excludeShellChecks = [ "SC2015" ]; # keep kos-sync.sh identical to upstream
     text = builtins.readFile ./kos-sync.sh;
   };
 in
