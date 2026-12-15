@@ -2238,13 +2238,13 @@ In dired, uses the file at point."
                                                  "Tasks"
                                                  "User stories")) 1 nil)))
 
-  (setq org-agenda-skip-function-global '(org-agenda-skip-entry-if 'todo 'done)
-        org-id-link-to-org-use-id t
-        org-todo-keywords '((sequence "future" "next" "now" "|" "past"))
-        org-todo-keyword-faces '(("future" . (:foreground "blue" :weight bold))
-          		       ("next" . (:foreground "deep sky blue" :weight bold))
-          		       ("now" . (:foreground "lawn green" :weight bold))
-          		       ("past" . (:foreground "dark olive green" :weight bold))))
+  ;; (setq org-agenda-skip-function-global '(org-agenda-skip-entry-if 'todo 'done)
+  ;;       org-id-link-to-org-use-id t
+  ;;       org-todo-keywords '((sequence "future" "next" "now" "|" "past"))
+  ;;       org-todo-keyword-faces '(("future" . (:foreground "blue" :weight bold))
+  ;;         		       ("next" . (:foreground "deep sky blue" :weight bold))
+  ;;         		       ("now" . (:foreground "lawn green" :weight bold))
+  ;;         		       ("past" . (:foreground "dark olive green" :weight bold))))
 
 #+end_src
 **** org-mode glossary

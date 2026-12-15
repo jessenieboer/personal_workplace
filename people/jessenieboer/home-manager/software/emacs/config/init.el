@@ -1785,13 +1785,13 @@ In dired, uses the file at point."
                                                "Tasks"
                                                "User stories")) 1 nil)))
 
-(setq org-agenda-skip-function-global '(org-agenda-skip-entry-if 'todo 'done)
-      org-id-link-to-org-use-id t
-      org-todo-keywords '((sequence "future" "next" "now" "|" "past"))
-      org-todo-keyword-faces '(("future" . (:foreground "blue" :weight bold))
-        		       ("next" . (:foreground "deep sky blue" :weight bold))
-        		       ("now" . (:foreground "lawn green" :weight bold))
-        		       ("past" . (:foreground "dark olive green" :weight bold))))
+;; (setq org-agenda-skip-function-global '(org-agenda-skip-entry-if 'todo 'done)
+;;       org-id-link-to-org-use-id t
+;;       org-todo-keywords '((sequence "future" "next" "now" "|" "past"))
+;;       org-todo-keyword-faces '(("future" . (:foreground "blue" :weight bold))
+;;         		       ("next" . (:foreground "deep sky blue" :weight bold))
+;;         		       ("now" . (:foreground "lawn green" :weight bold))
+;;         		       ("past" . (:foreground "dark olive green" :weight bold))))
 
 (defun my-org-glossary-body-at-point ()
   "Return the first definition paragraph of the entry at point.
@@ -1951,10 +1951,10 @@ with only its plain text HTML-escaped, so ox-md markup (e.g. <sub>) survives."
   		   ("M-r" org-table-toggle-column-width "or col width")
     		    ("M-j" org-table-shrink "or shrink")
     		    ("M-k" org-table-expand "or expand")
-    		  ;;  ("M-q" org-table-move-row-up "or row up")
-    		  ;;  ("M-z" org-table-move-row-down "or row down")
-    		  ;;  ("M-f" org-table-move-column-left "or col left")
-    		  ;;  ("M-u" org-table-move-column-right "or col right")
+    		    ("M-q" org-table-move-row-up "or row up")
+    		    ("M-z" org-table-move-row-down "or row down")
+    		    ("M-f" org-table-move-column-left "or col left")
+    		    ("M-u" org-table-move-column-right "or col right")
     		  ("M-i M-m" org-table-align "or align") ;; alt tab
     		  ;;  ("M-<return>" org-table-edit-field "or edit field")
     		  ;;  ("M-i M-d" (org-table-finish-edit-field) "or confirm edit")
