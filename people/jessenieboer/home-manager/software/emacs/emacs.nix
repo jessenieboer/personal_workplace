@@ -104,23 +104,91 @@
     source = ./config;
   };
 
-  # todo: desktop entries
+  # Starting Emacs: ALWAYS go through emacs.service (above). Never let a desktop
+  # entry run "emacsclient --alternate-editor=" or plain "emacs": with no server
+  # running that spawns a standalone daemon holding the socket, and emacs.service
+  # then fails "Unable to start the daemon" and restart-loops, burning ~100% CPU
+  # and ~2.6GB loading the config each time (seen 2026-12-15, 62 restarts).
+  # So every entry below first starts emacs.service, waits for the server, and
+  # uses "emacsclient -a false" so it can never fall back to starting a daemon.
+  # These entries land in ~/.local/share/applications and so override the
+  # same-named ones shipped in the emacs package (menu, mimeapps, panel pins).
+  xdg.desktopEntries =
+    let
+      emacs = config.programs.emacs.finalPackage;
+      emacsclient = "${emacs}/bin/emacsclient";
+      systemctl = config.systemd.user.systemctlPath;
 
-  # xdg.desktopEntries.emacsclient = {
-    #   #categories = [ "Development" ]; todo categorize stuff
-    #   comment = "Edit text";
-    #   exec = ''
-    #     -c 'if [ -n "\$*" ]; then exec ${emacs}/bin/emacsclient --alternate-editor= --reuse-frame "\$@"; else exec emacsclient --alternate-editor= --create-frame; fi' sh %F
-    #   '';
-    #   genericName = "Text editor";
-    #   icon = "emacs";
-    #   name = "Emacs";
-    #   startupNotify = true;
-    # };
+      # Start emacs.service if needed and wait (up to ~2 min) for its server socket.
+      ensureServer = pkgs.writeShellScript "emacs-ensure-server" ''
+        ${systemctl} --user start emacs.service || exit 1
+        for _ in $(${pkgs.coreutils}/bin/seq 120); do
+          ${emacsclient} -a false --eval t >/dev/null 2>&1 && exit 0
+          ${pkgs.coreutils}/bin/sleep 1
+        done
+        echo "emacs.service did not come up; see: journalctl --user -u emacs.service" >&2
+        exit 1
+      '';
 
-    # xdg.desktopEntries.emacs = {
-      #   name = "Emacs (system)";
-      #   noDisplay = true;
-      # };
+      # Open files in an existing frame, or a new frame when launched bare.
+      openFrame = pkgs.writeShellScript "emacs-open" ''
+        ${ensureServer} || exit 1
+        if [ "$#" -gt 0 ]; then
+          exec ${emacsclient} -a false --reuse-frame "$@"
+        else
+          exec ${emacsclient} -a false --create-frame
+        fi
+      '';
+
+      openMailto = pkgs.writeShellScript "emacs-mailto" ''
+        ${ensureServer} || exit 1
+        exec ${emacsclient} -a false --create-frame \
+          --eval '(message-mailto (pop server-eval-args-left))' "$@"
+      '';
+    in {
+      # The one visible Emacs entry (menu, file associations, org-protocol).
+      emacsclient = {
+        name = "Emacs";
+        genericName = "Text Editor";
+        comment = "Edit text";
+        exec = "${openFrame} %F";
+        icon = "emacs";
+        terminal = false;
+        startupNotify = true;
+        categories = [ "Development" "TextEditor" ];
+        mimeType = [
+          "text/english" "text/plain" "text/x-makefile" "text/x-c++hdr"
+          "text/x-c++src" "text/x-chdr" "text/x-csrc" "text/x-java" "text/x-moc"
+          "text/x-pascal" "text/x-tcl" "text/x-tex" "application/x-shellscript"
+          "text/x-c" "text/x-c++" "x-scheme-handler/org-protocol"
+        ];
+        settings = {
+          StartupWMClass = "Emacs";
+          Keywords = "emacsclient;";
+        };
+      };
+
+      # Hidden: a standalone emacs would run outside emacs.service (see above).
+      emacs = {
+        name = "Emacs (standalone, unused)";
+        exec = "${emacs}/bin/emacs %F";
+        icon = "emacs";
+        noDisplay = true;
+      };
+
+      emacsclient-mail = {
+        name = "Emacs (Mail, Client)";
+        exec = "${openMailto} %u";
+        icon = "emacs";
+        noDisplay = true;
+        mimeType = [ "x-scheme-handler/mailto" ];
+      };
+
+      emacs-mail = {
+        name = "Emacs (Mail, standalone, unused)";
+        exec = "${emacs}/bin/emacs -f message-mailto %u";
+        icon = "emacs";
+        noDisplay = true;
+      };
+    };
 }
-
