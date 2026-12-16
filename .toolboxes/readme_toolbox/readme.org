@@ -55,7 +55,7 @@ nixos-rebuild switch --flake .#configname
 ** Use
 updating (as root in ~/)
 
-cp -r /home/jessenieboer/kingdoms/Household/Jesse/personal_workplace/ .
+cp -r /home/jessenieboer/endeavors/Household/Jesse/Jesse_Productivity/personal_workplace/ .
 cp /root/secrets/wifi-passwords.nix /root/personal_workplace/computers/wifi.nix
 nixos-rebuild switch --flake /root/personal_workplace/computers#configname
 

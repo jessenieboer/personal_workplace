@@ -64,7 +64,7 @@ nixos-rebuild switch &ndash;flake .#configname
 
 updating (as root in ~/)
 
-cp -r *home/jessenieboer/kingdoms/Household/Jesse/personal\_workplace* . cp /root/secrets/wifi-passwords.nix /root/personal\_workplace/computers/wifi.nix nixos-rebuild switch &ndash;flake /root/personal\_workplace/computers#configname
+cp -r *home/jessenieboer/endeavors/Household/Jesse/Jesse\_Productivity/personal\_workplace* . cp /root/secrets/wifi-passwords.nix /root/personal\_workplace/computers/wifi.nix nixos-rebuild switch &ndash;flake /root/personal\_workplace/computers#configname
 
 using toolboxes in a project:
 
