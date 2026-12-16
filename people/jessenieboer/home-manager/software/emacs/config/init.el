@@ -681,7 +681,7 @@
   (let ((proj (project-current)))
     (if proj (project-name proj) "No project")))
 
-  (setq my-projects-directory (file-name-as-directory "~/kingdoms")
+  (setq my-projects-directory (file-name-as-directory "~/endeavors")
         project-mode-line nil ;; causes some slowdown if not nil
         project-switch-commands 'project-find-file
         project-vc-extra-root-markers '(".project" "devenv.nix")
