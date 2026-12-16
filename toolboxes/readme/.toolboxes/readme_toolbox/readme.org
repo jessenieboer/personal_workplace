@@ -7,6 +7,8 @@
 
 * What
 Write Readmes with a consistent, useful structure.
+
+Top-level What, Why, and For Whom intended to be written by human.
 ** Features
 * Why
 * For Whom :noexport:
