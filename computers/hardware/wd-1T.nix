@@ -1,4 +1,4 @@
-# wd-1T is the home of ~/Dropbox and ~/kingdoms. nofail: machines boot without it.
+# wd-1T is the home of ~/Dropbox and ~/endeavors. nofail: machines boot without it.
 let
   drive = "/media/wd-1T";
   home = "/home/jessenieboer";
@@ -15,5 +15,5 @@ in
     options = [ "defaults" "noatime" "nofail" ];
   };
   fileSystems."${home}/Dropbox" = bind "Dropbox";
-  fileSystems."${home}/kingdoms" = bind "kingdoms";
+  fileSystems."${home}/endeavors" = bind "endeavors";
 }
