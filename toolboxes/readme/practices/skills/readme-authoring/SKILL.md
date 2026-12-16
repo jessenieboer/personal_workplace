@@ -11,7 +11,6 @@ Write tersely. Prefer bullet points.
 ## Sections
 - **What (at top level), Why, For Whom** don't write here, for human writing only.
 - **Features, Requirements, Installation, Use:** fill from reading the project.
-- **Why, For Whom:** ask the user. Don't infer them from the code.
 - **Details:** when Details needs more structure, add subheadings under it, before Troubleshooting.
 - **Troubleshooting:** when you know a common problem and its fix, suggest the entry to the user before adding it.
 - **License:** link to the project's license file. If there is none, ask the user which license to use.
