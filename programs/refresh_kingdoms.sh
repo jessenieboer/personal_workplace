@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Update every devenv project under ~/kingdoms to the latest version of my toolboxes.
-# Usage: refresh_kingdoms.sh [ROOT_DIR]   (default: ~/kingdoms)
+# Update every devenv project under ~/endeavors to the latest version of my toolboxes.
+# Usage: refresh_kingdoms.sh [ROOT_DIR]   (default: ~/endeavors)
 # First runs refresh_toolboxes.sh so the toolboxes themselves are fresh. Then, for each
 # project (a directory with devenv.yaml), runs devenv update, refreshes the devenv caches,
 # and runs direnv allow if there is an .envrc and direnv is installed.
@@ -9,11 +9,11 @@
 set -euo pipefail
 
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-ROOT_DIR="${1:-$HOME/kingdoms}"
+ROOT_DIR="${1:-$HOME/endeavors}"
 
-# ~/kingdoms is a bind mount from the external drive; refuse to run on the bare mount point.
-if ! mountpoint -q "$HOME/kingdoms"; then
-    echo "❌ ~/kingdoms is not mounted (wd-1T missing?). Nothing done." >&2
+# ~/endeavors is a bind mount from the external drive (wd-1T); do nothing if it is not up.
+if ! mountpoint -q "$HOME/endeavors"; then
+    echo "❌ ~/endeavors is not mounted (wd-1T missing?). Nothing done." >&2
     exit 1
 fi
 
