@@ -13,6 +13,7 @@
 :CUSTOM_ID: features
 :END:
 capture to journal
+merges dir locals
 * Why
 :PROPERTIES:
 :CUSTOM_ID: why

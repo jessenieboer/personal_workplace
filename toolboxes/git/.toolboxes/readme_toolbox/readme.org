@@ -6,6 +6,7 @@
 
 * What
 ** Features :noexport:
+merges gitignores
 * Why
 * For Whom :noexport:
 * How :noexport:
