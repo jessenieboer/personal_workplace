@@ -34,7 +34,8 @@
       enableBashIntegration = true;
       # Trust .envrc files under these roots without `direnv allow`.
       config.whitelist.prefix = [
-        "${config.home.homeDirectory}/kingdoms"
+        "${config.home.homeDirectory}/endeavors"
+        "${config.home.homeDirectory}/kingdoms" # local copy while moving to endeavors
         "${config.home.homeDirectory}/Dropbox/_kingdom_management"
       ];
     };
