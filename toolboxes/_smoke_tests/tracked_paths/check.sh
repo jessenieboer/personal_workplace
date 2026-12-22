@@ -8,10 +8,10 @@
 # Checks the toolboxes any fixture imports, the toolboxes those import through
 # their devenv.yaml, and _lib. Toolboxes with no fixture are not checked.
 set -euo pipefail
+# shellcheck source=../lib.sh
+source "$(dirname "$0")/../lib.sh"
 cd "$(dirname "$0")/../.."
 tbx=$(pwd)
-
-fail() { echo "FAIL: $*"; exit 1; }
 
 # Fixture imports, then everything they import in turn.
 queue=$(grep -hE '^[[:space:]]*-[[:space:]]*/toolboxes/' _smoke_tests/*/devenv.yaml \

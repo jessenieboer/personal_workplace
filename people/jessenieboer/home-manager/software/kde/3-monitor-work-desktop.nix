@@ -1,8 +1,25 @@
 # todo: plasma manager + window rules don't work great together yet
 # use qdbus org.kde.KWin /KWin org.kde.KWin.queryWindowInfo to see window classes
-{ config, inputs, pkgs, ... }:
+{ config, ... }:
 let
   screens = config.personal_workplace.plasma.screens;
+
+  # A KWin rule that forces windows matching `match` onto `screen`.
+  # `match` is the rule's match attrset, e.g. matchClass "emacs" // { title = "jn_left"; }.
+  forceOntoScreen = description: screen: match: {
+    apply.screen = {
+      apply = "force";
+      value = screen;
+    };
+    inherit description match;
+  };
+  matchClass = value: {
+    window-class = {
+      match-whole = false;
+      type = "exact";
+      inherit value;
+    };
+  };
 in
 {
 
@@ -18,120 +35,18 @@ in
     plasma = {
       window-rules = [
         # left screen
-        {
-          apply = {
-            screen = { apply = "force"; value = screens.left; };
-          };
-          description = "brave: left";
-          match = {
-            window-class = {
-              match-whole = false;
-              type = "exact";
-              value = "brave-browser";
-            };
-          };
-        }
-
-        {
-          apply = {
-            screen = { apply = "force"; value = screens.left; };
-          };
-          description = "dolphin: left";
-          match = {
-            window-class = {
-              match-whole = false;
-              type = "exact";
-              value = "org.kde.dolphin";
-            };
-          };
-        }
-
-        {
-          apply = {
-            screen = { apply = "force"; value = screens.left; };
-          };
-          description = "emacs: left";
-          match = {
-            title = "jn_left"; 
-            window-class = {
-              match-whole = false;
-              type = "exact";
-              value = "emacs";
-            };
-          };
-        }
+        (forceOntoScreen "brave: left" screens.left (matchClass "brave-browser"))
+        (forceOntoScreen "dolphin: left" screens.left (matchClass "org.kde.dolphin"))
+        (forceOntoScreen "emacs: left" screens.left (matchClass "emacs" // { title = "jn_left"; }))
 
         # center screen
-        {
-          apply = {
-            screen = { apply = "force"; value = screens.center; };
-          };
-          description = "emacs: center";
-          match = {
-            title = "jn_center"; 
-            window-class = {
-              match-whole = false;
-              type = "exact";
-              value = "emacs";
-            };
-          };
-        }
-
-        {
-          apply = {
-            screen = { apply = "force"; value = screens.center; };
-          };
-          description = "konsole: center";
-          match = {
-            window-class = {
-              match-whole = false;
-              type = "exact";
-              value = "org.kde.konsole";
-            };
-          };
-        }
+        (forceOntoScreen "emacs: center" screens.center (matchClass "emacs" // { title = "jn_center"; }))
+        (forceOntoScreen "konsole: center" screens.center (matchClass "org.kde.konsole"))
 
         # right screen
-        {
-          apply = {
-            screen = { apply = "force"; value = screens.right; };
-          };
-          description = "emacs: right";
-          match = {
-            title = "jn_right"; 
-            window-class = {
-              match-whole = false;
-              type = "exact";
-              value = "emacs";
-            };
-          };
-        }
-        {
-          apply = {
-            screen = { apply = "force"; value = screens.right; };
-          };
-          description = "firefox-devedition: right";
-          match = {
-            window-class = {
-              match-whole = false;
-              type = "exact";
-              value = "firefox-devedition";
-            };
-          };
-        }
-        {
-          apply = {
-            screen = { apply = "force"; value = screens.right; };
-          };
-          description = "grok-bot";
-          match = {
-            window-class = {
-              match-whole = false;
-              type = "exact";
-              value = "grok-bot";
-            };
-          };
-        }
+        (forceOntoScreen "emacs: right" screens.right (matchClass "emacs" // { title = "jn_right"; }))
+        (forceOntoScreen "firefox-devedition: right" screens.right (matchClass "firefox-devedition"))
+        (forceOntoScreen "grok-bot" screens.right (matchClass "grok-bot"))
       ];
     };
   };

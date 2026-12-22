@@ -1,20 +1,17 @@
 #!/usr/bin/env bash
 # Smoke test for the emacs toolbox.
 set -euo pipefail
-cd "$(dirname "$0")"
+# shellcheck source=../lib.sh
+source "$(dirname "$0")/../lib.sh"
 
-rm -rf .devenv .devenv.* .direnv .dir-locals.el .envrc .toolboxes .eca .gitignore devenv.lock probe.txt
-
-log=$(mktemp)
-trap 'rm -f "$log" probe.txt' EXIT
+smoke_setup probe.txt
+smoke_cleanup_paths+=(probe.txt)
 # Two fragments, to check the merge yields one form holding both.
 mkdir -p .toolboxes/a_toolbox .toolboxes/b_toolbox
 echo "((org-mode . ((a-var . 1))))" > .toolboxes/a_toolbox/a_dir_locals
 echo "((nil . ((b-var . 2))))" > .toolboxes/b_toolbox/b_dir_locals
 
-script -qec "devenv shell -- true" "$log" >/dev/null
-
-fail() { echo "FAIL: $*"; exit 1; }
+smoke_enter_tty
 
 [ -f .dir-locals.el ] || fail ".dir-locals.el missing"
 if command -v emacs >/dev/null; then
@@ -67,10 +64,8 @@ grep -qx '.dir-locals.el' .toolboxes/emacs_toolbox/settings/.gitignore || fail "
 grep -qx '.toolboxes/emacs_toolbox/' .toolboxes/emacs_toolbox/settings/.gitignore || fail "settings/.gitignore lacks the folder line"
 [ ! -e .toolboxes/emacs_toolbox/.gitignore ] || fail "emacs_toolbox wrote a folder .gitignore"
 grep -q '✔ emacs toolbox available' "$log" || fail "announce line not printed under a tty"
-devenv shell -- true 2>/dev/null | grep -q 'toolbox available' && fail "announce printed without a tty"
+grep -q 'toolbox available' <<< "$(devenv shell -- true 2>/dev/null)" && fail "announce printed without a tty"
 
-# Nothing is copied into .eca, and no eca manifest is kept.
-[ -e .eca ] && fail ".eca was created"
-find .toolboxes -name eca_manifest 2>/dev/null | grep -q . && fail "eca_manifest was written"
+assert_no_eca
 
 echo "PASS: emacs toolbox"

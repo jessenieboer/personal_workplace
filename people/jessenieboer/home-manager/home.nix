@@ -23,8 +23,6 @@
       username = "jessenieboer";
   };
 
-  nixpkgs.config.allowUnfree = true; #for bws
-
   programs = {
     bash ={
       enable = true;

@@ -5,7 +5,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
   };
 
-  outputs = { nixpkgs, ... }@inputs:
+  outputs = { nixpkgs, ... }:
     let
       common = [
         ./networking.nix
@@ -20,7 +20,6 @@
       ];
       mkHost = modules: nixpkgs.lib.nixosSystem {
         modules = common ++ modules;
-        specialArgs = { inherit inputs; };
       };
     in {
       nixosConfigurations = {

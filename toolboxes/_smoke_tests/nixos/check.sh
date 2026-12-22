@@ -1,15 +1,13 @@
 #!/usr/bin/env bash
 # Smoke test for the nixos toolbox.
 set -euo pipefail
-cd "$(dirname "$0")"
+# shellcheck source=../lib.sh
+source "$(dirname "$0")/../lib.sh"
 
-rm -rf .devenv .devenv.* .direnv .dir-locals.el .envrc .toolboxes .eca .gitignore devenv.lock
+smoke_setup
 
-log=$(mktemp)
-trap 'rm -f "$log"' EXIT
-script -qec "devenv shell -- true" "$log" >/dev/null || { tail -30 "$log"; exit 1; }
+smoke_enter_tty
 
-fail() { echo "FAIL: $*"; exit 1; }
 practices=.toolboxes/nixos_toolbox/practices
 lib=$practices/LIBRARIAN.md
 
@@ -27,8 +25,6 @@ done
 [ -f "$practices/skills/nix-bash-scripts/SKILL.md" ] || fail "nix-bash-scripts skill missing"
 grep -q '✔ nixos toolbox available' "$log" || fail "announce line not printed under a tty"
 
-# Nothing is copied into .eca, and no eca manifest is kept.
-[ -e .eca ] && fail ".eca was created"
-find .toolboxes -name eca_manifest 2>/dev/null | grep -q . && fail "eca_manifest was written"
+assert_no_eca
 
 echo "PASS: nixos toolbox"

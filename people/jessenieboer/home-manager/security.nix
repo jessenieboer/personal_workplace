@@ -1,4 +1,4 @@
-{ config, inputs, lib, pkgs, unstable, ... }:
+{ config, lib, pkgs, ... }:
 {
   home = {
     # initialize the password store if it's not already initialized
@@ -17,7 +17,7 @@
 
     packages = with pkgs; [
       bws
-      jq # for parsing json from bws in refresh_devenv.sh
+      jq
       yubikey-manager
     ];
   };

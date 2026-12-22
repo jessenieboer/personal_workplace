@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Merge every toolbox's settings/<name> (.toolboxes/*/settings/.gitignore or
 # .gitattributes) into the project's root <name>.
 #

@@ -4,7 +4,7 @@ description: Use when creating or updating a project's readme.
 ---
 # Readme authoring
 
-Edit `.toolboxes/readme_toolbox/readme.org`. It exports to `README.md` at the project root; never edit `README.md` directly. Keep the template's headings and tags. The readme glossary (`.toolboxes/glossary_toolbox/glossary.org`, readme_toolbox terms) defines each section.
+Edit `.toolboxes/readme_toolbox/readme.org`, not `README.md`. Do not export `readme.org`. Keep the template's headings and tags. The readme glossary (`.toolboxes/glossary_toolbox/glossary.org`, readme_toolbox terms) defines each section.
 
 Write tersely. Prefer bullet points.
 

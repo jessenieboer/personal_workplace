@@ -23,7 +23,7 @@
 	      src = pkgs.fetchFromGitHub {
 	        owner = "mschuldt";
 	        repo = "buffer-focus-hook";
-	        rev = "master"; # todo: pin commit
+	        rev = "4d71bb464b2c04c1a8b8f58cc6073f07e3824d09";
 	        hash = "sha256-5JVSzquPQ2Lms9mMn7zbrHa9EjxzM+K34y97pjuyIZ8=";
 	      };
 	      meta = {

@@ -2,10 +2,6 @@
   description = "Home Manager configuration of jessenieboer";
 
   inputs = {
-    # ai-labs-claude-skills = {
-    #   url = "github:ailabs-393/ai-labs-claude-skills/1a12bc7aadcc7b211f77a7455db454b77a71f827";
-    #   flake = false; # provenance only for software/grok-bot/practices/skills/finance-manager, not wired into outputs
-    # };
     devenv.url = "github:cachix/devenv"; # main branch
     emacs-overlay = {
       inputs.nixpkgs.follows = "nixpkgs";
@@ -19,7 +15,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/home-manager/release-26.05";
     };
-    nix-flatpak.url = "github:gmodena/nix-flatpak"; # for boosteroid
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     plasma-manager = {
@@ -41,7 +36,6 @@
     inputs@{
       emacs-overlay,
       home-manager,
-      nix-flatpak,
       nixpkgs,
       plasma-manager,
       ...
@@ -49,33 +43,35 @@
     let
       pkgs = import nixpkgs {
         inherit system;
-        config.allowUnfree = false;
+        config.allowUnfree = true;
       };
       system = "x86_64-linux";
       unstable = import inputs.nixpkgs-unstable {
         inherit system;
         config.allowUnfree = false;  
       };
+      # Shared by every host; each host adds its own modules below.
+      commonModules = [
+        ./home.nix
+        ./security.nix
+        ./software/brave/brave.nix
+        ./software/docker/docker.nix
+        ./software/emacs/emacs.nix
+        ./software/firefox/firefox.nix
+        ./software/grok-bot/grok-bot.nix
+        ./software/kde/plasma.nix
+        ./software/kde/programs.nix
+        ./software/kos-sync/kos-sync.nix
+        ./software/libreoffice/libreoffice.nix
+        # ./software/maestral/maestral.nix
+        #./software/opencode/opencode.nix
+      ];
     in
     {
       homeConfigurations."jessenieboer@laptop" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        modules = [
-          ./home.nix
-          ./security.nix
-          ./software/boosteroid/boosteroid.nix
-          ./software/brave/brave.nix
-          ./software/docker/docker.nix
-          ./software/emacs/emacs.nix
-          ./software/firefox/firefox.nix
-          ./software/grok-bot/grok-bot.nix
+        modules = commonModules ++ [
           ./software/kde/1-monitor-desktop.nix
-          ./software/kde/plasma.nix
-          ./software/kde/programs.nix
-          ./software/kos-sync/kos-sync.nix
-          ./software/libreoffice/libreoffice.nix
-          # ./software/maestral/maestral.nix
-          ./software/opencode/opencode.nix
         ];
         extraSpecialArgs = {
           inherit inputs;
@@ -85,23 +81,9 @@
       # monitor layout: laptop imports 1-monitor-desktop.nix, nucbox 3-monitor-work-desktop.nix
       homeConfigurations."jessenieboer@nucbox" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        modules = [
-          ./home.nix
-          ./security.nix
-          ./software/boosteroid/boosteroid.nix
-          ./software/brave/brave.nix
-          ./software/docker/docker.nix
-          ./software/emacs/emacs.nix
-          ./software/firefox/firefox.nix
-          ./software/grok-bot/grok-bot.nix
+        modules = commonModules ++ [
           ./software/kde/3-monitor-work-desktop.nix
-          ./software/kde/plasma.nix
-          ./software/kde/programs.nix
-          ./software/kos-sync/kos-sync.nix
-          ./software/libreoffice/libreoffice.nix
-          # ./software/maestral/maestral.nix
-          ./software/opencode/opencode.nix
-          ./software/voxtype/voxtype.nix
+          #./software/voxtype/voxtype.nix
         ];
         extraSpecialArgs = {
           inherit inputs;

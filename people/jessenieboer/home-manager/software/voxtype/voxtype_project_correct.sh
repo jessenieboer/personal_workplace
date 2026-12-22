@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # correct voice transcription based on relevant project context
 
 set -euo pipefail
@@ -35,7 +36,7 @@ get_focused_class() {
 
 is_opencode_session() {
   local pid=$1
-  if tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null | grep -q '[o]pencode'; then
+  if grep -q '[o]pencode' <<< "$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null)"; then
     return 0
   fi
 
@@ -48,7 +49,7 @@ is_opencode_session() {
   local cpid
   for cpid in "${child_pids[@]}"; do
     [[ -n "$cpid" ]] || continue
-    if tr '\0' ' ' < "/proc/$cpid/cmdline" 2>/dev/null | grep -q '[o]pencode'; then
+    if grep -q '[o]pencode' <<< "$(tr '\0' ' ' < "/proc/$cpid/cmdline" 2>/dev/null)"; then
       return 0
     fi
   done

@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Make the repo's local git config include the project's gitconfig once, and
 # stop including the files it replaced. The include goes where the first
 # replaced include sat (or at the end when there is none); other include.path

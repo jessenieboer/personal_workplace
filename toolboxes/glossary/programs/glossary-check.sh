@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # Structure check for a glossary.org file; see the capture-term and maintain-glossary skills.
 # Prints "ok" and exits 0, or one problem per line and exits 1.
 

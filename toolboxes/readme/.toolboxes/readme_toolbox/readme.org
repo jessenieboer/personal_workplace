@@ -10,18 +10,48 @@ Write Readmes with a consistent, useful structure.
 
 Top-level What, Why, and For Whom intended to be written by human.
 ** Features
+- Seeds =.toolboxes/readme_toolbox/readme.org= once from =templates/readme.org=
+- Mirrors =practices/= read-only into =.toolboxes/readme_toolbox/practices/=:
+  - =skills/readme-authoring/SKILL.md=
+  - =LIBRARIAN.md=, which lists readme-authoring for Librarian to install
 * Why
 * For Whom :noexport:
 * How
 ** Requirements :noexport:
+- devenv (with direnv)
+- Emacs with ox-md, to export the readme
 ** Installation :noexport:
+- Add the toolbox to the project's =devenv.yaml= imports:
+  #+BEGIN_SRC yaml
+  imports:
+    - /toolboxes/readme
+  #+END_SRC
+- Projects outside this repo:
+  #+BEGIN_SRC yaml
+  inputs:
+    personal_workplace:
+      flake: false
+      url: github:jessenieboer/personal_workplace/jn
+
+  imports:
+    - personal_workplace/toolboxes/readme
+  #+END_SRC
+- Enter the shell (=devenv shell= or direnv) to seed and mirror the files
 ** Use :noexport:
+- Edit =.toolboxes/readme_toolbox/readme.org=
+- Export it to =README.md= at the project root
 *** Details
+- Follow the readme-authoring skill in =.toolboxes/readme_toolbox/practices/skills/readme-authoring/=
+- The seeded =readme.org= is the project's own: it is never overwritten, so edit and commit it
+- The practices mirror is read-only and refreshed on every shell entry; edit =practices/= in the toolbox instead
+- =.toolboxes/*/practices/= is ignored by git in consumers
 **** Troubleshooting
 **** License
+[[file:../../LICENSE][MIT]]
 ** Development :noexport:
 *** Process
 *** Important Decisions
 *** To Do
 *** Contributing
 * By Whom :noexport:
+- [[https://devenv.sh][devenv]], for the shell and tasks

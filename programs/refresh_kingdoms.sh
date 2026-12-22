@@ -11,11 +11,18 @@ set -euo pipefail
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 ROOT_DIR="${1:-$HOME/endeavors}"
 
-# ~/endeavors is a bind mount from the external drive (wd-1T); do nothing if it is not up.
-if ! mountpoint -q "$HOME/endeavors"; then
-    echo "❌ ~/endeavors is not mounted (wd-1T missing?). Nothing done." >&2
-    exit 1
-fi
+# ~/endeavors is a bind mount from the external drive (wd-1T); when ROOT_DIR is
+# ~/endeavors or inside it, do nothing if the drive is not up.
+root_real=$(realpath -m "$ROOT_DIR")
+endeavors_real=$(realpath -m "$HOME/endeavors")
+case "$root_real" in
+    "$endeavors_real" | "$endeavors_real"/*)
+        if ! mountpoint -q "$HOME/endeavors"; then
+            echo "❌ ~/endeavors is not mounted (wd-1T missing?). Nothing done." >&2
+            exit 1
+        fi
+        ;;
+esac
 
 failed=()
 

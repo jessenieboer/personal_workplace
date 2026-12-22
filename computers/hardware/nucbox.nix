@@ -55,7 +55,6 @@
 
     nix.settings.max-jobs = lib.mkDefault 16;
     nix.settings.cores = 8;
-    nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
     powerManagement.cpuFreqGovernor = "performance";
 
@@ -93,7 +92,6 @@
 
     zramSwap.enable = true; # In-memory compressed swap
 
-    system.stateVersion = "26.05";
 
   };
 }

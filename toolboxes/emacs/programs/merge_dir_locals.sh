@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Merge every toolbox's *dir_locals fragment into one .dir-locals.el.
 # Usage: merge_dir_locals <project-root> <dest>
 root=$1

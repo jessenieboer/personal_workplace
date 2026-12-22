@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Install a toolbox's practices into its readable mirror and, only when an
 # eca dir is given, into .eca too (removing the .eca items an earlier install
 # shipped but this one no longer does).
@@ -11,6 +12,7 @@
 #
 # Only items named in `installed` are ever removed from .eca, so other
 # toolboxes' items and the user's own survive.
+set -euo pipefail
 mode=${1:-}
 built=${2:-}
 manifest=${3:-}
@@ -69,7 +71,7 @@ apply() {
 
   rm -rf -- "$mirror"
   mkdir -p "$(dirname "$mirror")"
-  cp -r --no-preserve=mode "$built" "$mirror"
+  cp -R --no-preserve=mode "$built" "$mirror"
   # Read-only so users don't edit the mirror; dirs stay writable so the next refresh can replace it.
   find "$mirror" -type f -exec chmod a-w {} +
   [ -n "$eca" ] || return 0
@@ -77,7 +79,7 @@ apply() {
   while IFS= read -r item; do
     rm -rf -- "${eca:?}/$item"
     mkdir -p "$(dirname "$eca/$item")"
-    cp -r --no-preserve=mode "$built/$item" "$eca/$item"
+    cp -R --no-preserve=mode "$built/$item" "$eca/$item"
   done <"$manifest"
 
   tmp=$(mktemp "$installed.XXXXXX")

@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 set -euo pipefail
 
 DEBUG_LOG="${XDG_RUNTIME_DIR:-/tmp}/voxtype-record-with-project-prompt.log"
@@ -47,7 +48,7 @@ find_project_root() {
 }
 
 # Stop if already recording
-if voxtype status 2>/dev/null | grep -qi recording; then
+if grep -qi recording <<< "$(voxtype status 2>/dev/null)"; then
   voxtype record stop
   exit 0
 fi

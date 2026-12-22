@@ -1,15 +1,13 @@
 #!/usr/bin/env bash
 # Smoke test for the bash toolbox.
 set -euo pipefail
-cd "$(dirname "$0")"
+# shellcheck source=../lib.sh
+source "$(dirname "$0")/../lib.sh"
 
-rm -rf .devenv .devenv.* .direnv .dir-locals.el .envrc .toolboxes .eca .gitignore devenv.lock
+smoke_setup
 
-log=$(mktemp)
-trap 'rm -f "$log"' EXIT
-script -qec "devenv shell -- true" "$log" >/dev/null || { tail -30 "$log"; exit 1; }
+smoke_enter_tty
 
-fail() { echo "FAIL: $*"; exit 1; }
 skills=.toolboxes/bash_toolbox/practices/skills
 
 for n in bash-defensive-patterns bash-linux bash-pro bash-scripting; do
@@ -33,8 +31,6 @@ cmp -s .toolboxes/bash_toolbox/settings/.gitignore ../../bash/settings/.gitignor
 grep -qx '.toolboxes/bash_toolbox/' .toolboxes/bash_toolbox/settings/.gitignore || fail "settings/.gitignore lacks the folder line"
 [ ! -e .toolboxes/bash_toolbox/.gitignore ] || fail "bash_toolbox wrote a folder .gitignore"
 
-# Nothing is copied into .eca, and no eca manifest is kept.
-[ -e .eca ] && fail ".eca was created"
-find .toolboxes -name eca_manifest 2>/dev/null | grep -q . && fail "eca_manifest was written"
+assert_no_eca
 
 echo "PASS: bash toolbox"

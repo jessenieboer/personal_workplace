@@ -5,7 +5,7 @@
 #
 # Usage: programs/refresh_toolboxes.sh [--dry-run] [toolbox ...]
 #   No toolbox names: every toolboxes/<name>/ with a devenv.nix,
-#   skipping _lib and _smoke_tests.
+#   skipping _lib, _smoke_tests and old.
 set -uo pipefail
 
 repo_root=$(cd "$(dirname "$0")/.." && pwd)
@@ -23,7 +23,7 @@ if (($# > 0)); then
 else
   for dir in "$repo_root"/toolboxes/*/; do
     dir=${dir%/}
-    case "$(basename "$dir")" in _lib | _smoke_tests) continue ;; esac
+    case "$(basename "$dir")" in _lib | _smoke_tests | old) continue ;; esac
     [[ -f "$dir/devenv.nix" ]] && dirs+=("$dir")
   done
 fi

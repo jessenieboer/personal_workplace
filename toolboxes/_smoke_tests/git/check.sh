@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Smoke test for the git toolbox.
 set -euo pipefail
+# shellcheck source=../lib.sh
+source "$(dirname "$0")/../lib.sh"
 cd "$(dirname "$0")"
 here=$(pwd)
 
@@ -14,10 +16,10 @@ mkdir toolboxes
 
 log=$(mktemp)
 # Drop the nested repo afterwards so the outer repo never sees an embedded repo.
-trap 'chmod -R u+w toolboxes 2>/dev/null; rm -rf "$log" .git toolboxes' EXIT
-script -qec "devenv shell -- true" "$log" >/dev/null || { tail -30 "$log"; exit 1; }
+smoke_cleanup_paths+=(.git toolboxes)
+trap 'chmod -R u+w toolboxes 2>/dev/null; smoke_cleanup' EXIT
+smoke_enter_tty
 
-fail() { echo "FAIL: $*"; exit 1; }
 cfg() { git config "$@" 2>/dev/null || true; }
 
 inc="$here/.toolboxes/git_toolbox/settings/.gitconfig"
@@ -69,7 +71,6 @@ grep -qx 'my-own-ignore' .gitignore || fail "a user line in .gitignore was remov
 [ "$(grep -c 'toolbox-managed' .gitignore)" = 2 ] || fail ".gitignore managed markers duplicated"
 [ "$(tail -n 1 .gitignore)" = my-own-ignore ] || fail "user line is not kept after the .gitignore block"
 
-
 devenv shell -- true >/dev/null 2>&1
 [ "$(git config --local --get-all include.path)" = "$inc" ] || fail "include.path duplicated or changed on re-entry"
 
@@ -83,7 +84,6 @@ mkdir -p .toolboxes/x_toolbox/settings
 printf 'fromfrag\n' > .toolboxes/x_toolbox/settings/.gitignore
 devenv shell -- true >/dev/null 2>&1
 grep -qx 'fromfrag' .gitignore || fail "settings/.gitignore not merged"
-
 
 # .gitattributes: the base line comes first; fragments merge in after it, in
 # order and without sorting; blank and repeated lines are dropped.
@@ -216,8 +216,6 @@ git check-ignore -q .toolboxes/q_toolbox/practices.org || fail "the folder line 
 git check-ignore -q .toolboxes/n_toolbox/.toolboxes/inner_toolbox/practices/x && fail "practices rule reaches into a nested project"
 rm -rf .toolboxes/p_toolbox .toolboxes/q_toolbox
 
-# Nothing is copied into .eca, and no eca manifest is kept.
-[ -e .eca ] && fail ".eca was created"
-find .toolboxes -name eca_manifest 2>/dev/null | grep -q . && fail "eca_manifest was written"
+assert_no_eca
 
 echo "PASS: git toolbox"

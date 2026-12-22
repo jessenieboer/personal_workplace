@@ -141,7 +141,11 @@ case "${1:-}" in
     fi
     ;;
   stop)
-    if running && kill -- "$(cat "${state}/pid")"; then
+    pid=$(cat "${state}/pid" 2> /dev/null) || pid=
+    # Only kill the saved pid if it still belongs to a kos-sync process.
+    if running && [[ ${pid} =~ ^[0-9]+$ ]] &&
+      [[ $(tr "\0" " " < "/proc/${pid}/cmdline" 2> /dev/null) == *kos-sync* ]] &&
+      kill -- "${pid}"; then
       printf '%s\n' "stopped"
     else
       printf '%s\n' "not running"
