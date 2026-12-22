@@ -47,7 +47,6 @@
         enable = true;
         enable32Bit = true; # Important for some games/Flatpak
       };
-      # xone.enable = true; seems to not be necessary; boosteroid works
     };
 
     # setting hostname makes brave not work
@@ -83,7 +82,6 @@
     };
 
     services = {
-      flatpak.enable = true; # for boosteroid app
       fstrim.enable = true;
       thermald.enable = true;
     };

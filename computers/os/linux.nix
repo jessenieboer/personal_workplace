@@ -4,7 +4,6 @@
     kernel.sysctl = {
       "net.core.rmem_max" = 26214400; # 25MB read buffer for high bandwidth
       "net.core.wmem_max" = 26214400; # 25MB write buffer
-      # boosteroid stuff:
       "net.core.default_qdisc" = "fq";
       "net.ipv4.tcp_congestion_control" = "bbr"; # Excellent for high-bandwidth/low-latency
       "net.ipv4.tcp_fastopen" = 3;
