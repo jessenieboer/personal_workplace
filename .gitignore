@@ -20,9 +20,6 @@ result-*
 \#*\#
 .#*
 .toolboxes/emacs_toolbox/
-# Consumer bot exports are writable, source-controlled files, not practices mirrors.
-!.toolboxes/grok_bot_toolbox/bots/
-!.toolboxes/grok_bot_toolbox/bots/**
 .toolboxes/nixos_toolbox/
 .toolboxes/standard_project_toolbox/
 # <<< toolbox-managed <<<
