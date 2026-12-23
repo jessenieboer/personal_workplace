@@ -63,7 +63,6 @@
         ./software/kde/programs.nix
         ./software/kos-sync/kos-sync.nix
         ./software/libreoffice/libreoffice.nix
-        # ./software/maestral/maestral.nix
         #./software/opencode/opencode.nix
       ];
     in

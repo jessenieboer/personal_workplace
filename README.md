@@ -18,7 +18,6 @@ My NixOS machines, home-manager config, and a library of devenv toolboxes that o
 -   Personal config via home-manager:
     -   Extensive emacs config
     -   A Frankenstein's monster of security stuff: yubikey, gpg, bitwarden secrets manager, secretspec
-    -   Dropbox integration via Maestral
     -   Cloud gaming via Boosteroid
 
 
