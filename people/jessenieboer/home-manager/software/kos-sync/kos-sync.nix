@@ -36,12 +36,12 @@ in
   };
 
   systemd.user.timers.kos-sync = {
-    Unit.Description = "Run kos-sync every minute";
+    Unit.Description = "Run kos-sync every 30 seconds";
 
     Timer = {
-      OnBootSec = "1min";
-      OnUnitActiveSec = "1min";
-      Persistent = true;
+      OnActiveSec = "30s";
+      OnUnitActiveSec = "30s";
+      AccuracySec = "1s";
     };
 
     Install.WantedBy = [ "timers.target" ];
