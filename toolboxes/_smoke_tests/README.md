@@ -12,6 +12,7 @@ Run:
     toolboxes/_smoke_tests/nixos/check.sh
     toolboxes/_smoke_tests/readme/check.sh
     toolboxes/_smoke_tests/standard_project/check.sh
+    toolboxes/_smoke_tests/truth_seeking/check.sh
     toolboxes/_smoke_tests/tracked_paths/check.sh
 
 Each fixture's `check.sh` sources the shared helpers in `lib.sh`, which wipe
