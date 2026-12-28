@@ -30,7 +30,11 @@ in
 
     Service = {
       Type = "oneshot";
-      Environment = [ "GIT_TERMINAL_PROMPT=0" ];
+      Environment = [
+        "GIT_TERMINAL_PROMPT=0"
+        "KOS_SYNC_CONFLICT_POLICY=remote"
+        ''"KOS_SYNC_COMMIT_MSG=nixos: sync"''
+      ];
       ExecStart = "${lib.getExe kosSync} once ${config.home.homeDirectory}/kos_jessenieboer";
     };
   };
