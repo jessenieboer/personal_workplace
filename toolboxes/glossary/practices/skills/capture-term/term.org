@@ -1,8 +1,8 @@
 # Entry template for glossary.org. Copy from the heading down and fill each <...>.
 # ID: a fresh uuid from `cat /proc/sys/kernel/random/uuid`.
-# ALIASES: space-separated; double-quote multi-word aliases.
-# CONTEXT: the owning project, as <project_name>.
-# PRIME: false when the definition links another term, true when it links none.
+# ALIASES: space-separated; double-quote multi-word aliases. Leave empty (nothing after :ALIASES:) when there are no aliases.
+# CONTEXT: the owning project's name or slug, the same value the other entries in this file use.
+# PRIME: false when the entry contains any [[id:...]] link (including in Example: or See also:), true when it contains none.
 # Links: [[id:<uuid>][wording as used]], only to terms in the same file, never to the entry itself.
 # Example and See also are optional.
 * <term>

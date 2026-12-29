@@ -1,15 +1,25 @@
 { config, pkgs, ... }:
 let
   tt = import ../_lib/toolbox_tasks.nix { inherit config pkgs; };
+  # The scripts live in the maintain-glossary skill so installed skills carry them.
+  scripts = ./practices/skills/maintain-glossary/scripts;
   glossaryCheck = pkgs.writeShellApplication {
     name = "glossary-check";
     runtimeInputs = with pkgs; [ gawk ];
-    text = builtins.readFile ./programs/glossary-check.sh;
+    text = builtins.readFile "${scripts}/glossary-check.sh";
+  };
+  glossaryLink = pkgs.writeShellApplication {
+    name = "glossary-link";
+    runtimeInputs = with pkgs; [ gawk coreutils ];
+    text = builtins.readFile "${scripts}/glossary-link.sh";
   };
 in
 {
   config = {
-    packages = [ glossaryCheck ];
+    packages = [
+      glossaryCheck
+      glossaryLink
+    ];
 
     enterShell = ''
       ${tt.announce "glossary"}
