@@ -27,7 +27,7 @@ Who developed the project, with credit given to others for their contributions.
 :CONTEXT:  readme_toolbox
 :PRIME:    true
 :END:
-High-level rules for how to help develop the project.
+How to help develop the project.
 
 * details
 :PROPERTIES:

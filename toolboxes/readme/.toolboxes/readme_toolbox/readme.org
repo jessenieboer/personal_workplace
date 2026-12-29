@@ -6,21 +6,20 @@
 #+html: <p align="center">Tools, settings, templates and instructions for writing readmes</p>
 
 * What
-Write Readmes with a consistent, useful structure.
-
-Top-level What, Why, and For Whom intended to be written by human.
+Write Readmes with a consistent, useful structure. Keep them up-to-date with AI; humans write top-level What, Why, and For Whom.
 ** Features
 - Seeds =.toolboxes/readme_toolbox/readme.org= once from =templates/readme.org=
 - Mirrors =practices/= read-only into =.toolboxes/readme_toolbox/practices/=:
   - =skills/readme-authoring/SKILL.md=
-  - =LIBRARIAN.md=, which lists readme-authoring for Librarian to install
+  - =skills/readme-authoring/references/GLOSSARY.md= (copied from =GLOSSARY.md=)
+  - =LIBRARIAN.md=, which lists =readme-authoring= for Librarian to install
 * Why
 * For Whom :noexport:
 * How
-** Requirements :noexport:
+** Requirements
 - devenv (with direnv)
-- Emacs with ox-md, to export the readme
-** Installation :noexport:
+- Emacs with ox-gfm, to export the readme
+** Installation
 - Add the toolbox to the project's =devenv.yaml= imports:
   #+BEGIN_SRC yaml
   imports:
@@ -37,9 +36,9 @@ Top-level What, Why, and For Whom intended to be written by human.
     - personal_workplace/toolboxes/readme
   #+END_SRC
 - Enter the shell (=devenv shell= or direnv) to seed and mirror the files
-** Use :noexport:
+** Use
 - Edit =.toolboxes/readme_toolbox/readme.org=
-- Export it to =README.md= at the project root
+- Export it to =README.md= at the project root with Emacs ox-gfm (=readme-authoring= runs this automatically after editing)
 *** Details
 - Follow the readme-authoring skill in =.toolboxes/readme_toolbox/practices/skills/readme-authoring/=
 - The seeded =readme.org= is the project's own: it is never overwritten, so edit and commit it
@@ -50,8 +49,11 @@ Top-level What, Why, and For Whom intended to be written by human.
 [[file:../../LICENSE][MIT]]
 ** Development :noexport:
 *** Process
+- After updating =GLOSSARY.md=, run =devenv shell= (or =programs/refresh_toolboxes.sh readme=) to refresh =practices/skills/readme-authoring/references/GLOSSARY.md=
+- Run =toolboxes/_smoke_tests/readme/check.sh= to verify seeding, practices mirroring, and =references/GLOSSARY.md=
 *** Important Decisions
 *** To Do
 *** Contributing
-* By Whom :noexport:
+* By Whom
 - [[https://devenv.sh][devenv]], for the shell and tasks
+- [[https://github.com/larstvei/ox-gfm][ox-gfm]], for Org to GitHub-Flavored Markdown export

@@ -16,7 +16,7 @@
 **** Troubleshooting
 **** License
 ** Development :noexport:
-*** Process
+*** Instructions
 *** Important Decisions
 *** To Do
 *** Contributing
