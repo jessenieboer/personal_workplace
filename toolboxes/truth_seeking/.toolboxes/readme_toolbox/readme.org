@@ -5,6 +5,7 @@
 #+html: <h1 align="center">Truth-Seeking Toolbox</h1>
 
 * What
+Tools for research projects and conversations aimed at finding truth.
 ** Features :noexport:
 - Mirrors =practices/= read-only into =.toolboxes/truth_seeking_toolbox/practices/=:
   - =skills/truth-seeking/SKILL.md= (placeholder skill)
