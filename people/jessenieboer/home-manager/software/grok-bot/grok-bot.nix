@@ -1,7 +1,24 @@
 { inputs, pkgs, ... }:
+let
+  mergeAgents = pkgs.writeShellApplication {
+    name = "merge-agents.sh";
+    runtimeInputs = with pkgs; [
+      coreutils
+      findutils
+    ];
+    bashOptions = [
+      "errtrace"
+      "errexit"
+      "nounset"
+      "pipefail"
+    ];
+    text = builtins.readFile ./merge-agents.sh;
+  };
+in
 {
   home.packages = [
     inputs.grok-bot.packages.${pkgs.system}.default
+    mergeAgents
     pkgs.ripgrep # bot prefers over normal grep/sed/awk
     #pkgs.papirus-icon-theme
   ];
